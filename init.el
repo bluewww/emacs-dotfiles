@@ -564,7 +564,11 @@ When you add a new element to the alist, keep in mind that you
 
 (with-eval-after-load 'dired
   (setq dired-dwim-target t)
-  (setq dired-listing-switches "-alh --group-directories-first")
+  ;; macOS (BSD) ls supports neither --group-directories-first nor --dired
+  (if (eq system-type 'darwin)
+      (setq dired-listing-switches "-alh"
+            dired-use-ls-dired nil)
+    (setq dired-listing-switches "-alh --group-directories-first"))
   (evil-collection-dired-setup))
 
 (with-eval-after-load 'info
