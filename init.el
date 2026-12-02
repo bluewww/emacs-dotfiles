@@ -131,6 +131,10 @@ Inhibits startup screen on the first unrecognised option."
 ;; disable abbrev saving
 (setq save-abbrevs nil)
 
+(setq mac-command-modifier 'meta
+      mac-option-modifier 'super        ; left Option
+      mac-right-option-modifier 'none)  ; right Option + Caps Lock (sent as right Option)
+
 ;; change the modeline descriptions to make them shorter
 (defvar mode-line-cleaner-alist
   `((auto-revert-mode . " ρ")
